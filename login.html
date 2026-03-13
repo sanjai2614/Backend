@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <title>Form</title>
+</head>
+
+<body class="grid place-items-center h-dvh">
+
+    <form action="" class="flex flex-col border rounded-xl px-6 py-5" id="form">
+        <h1 class="text-center text-3xl font-bold">Form</h1>
+        <!-- <input type="text" placeholder="Enter Name" id="name"
+            class=" border-b-2 border-black p-1 m-2 focus:outline-none  focus:border-b-blue-800 "> -->
+        <input type="email" placeholder="Enter Email" id="email"
+            class="border-b-2 border-black p-1 m-2 focus:outline-none  focus:border-b-blue-800 ">
+        <input type="password" placeholder="Enter Password" id="pass"
+            class="border-b-2 border-black p-1 m-2 focus:outline-none  focus:border-b-blue-800 ">
+        <!-- <input type="password" placeholder="Confirm Password" id="con"
+            class="border-b-2 border-black p-1 m-2 focus:outline-none  focus:border-b-blue-800 "> -->
+        <button type="submit"
+            class="bg-blue-800 text-amber-50 focus:bg-blue-950 p-1 m-2 rounded-xl cursor-pointer transition-all">Submit</button>
+    </form>
+
+    <!-- <button onclick="getted()">Get User Details</button>
+    <button onclick="up()">Updated</button>
+    <button onclick="del()">Deleted</button> -->
+
+    <div id="detail"></div>
+
+    <script>
+        document.getElementById("form").addEventListener("submit", (e) => {
+            e.preventDefault()
+            // let name = document.getElementById("name").value
+            let email = document.getElementById("email").value
+            let password = document.getElementById("pass").value
+            // let con = document.getElementById("con").value
+
+            let payload = { Name: name, Email: email, Password: password }
+
+            axios.post("http://localhost:2000/login", payload).then((res) => {
+                console.log(res.data)
+                document.getElementById("detail").textContent = res.data.msg
+            }).catch((err) => {
+                console.log(err)
+            })
+        })
+
+    </script>
+</body>
+
+</html>
